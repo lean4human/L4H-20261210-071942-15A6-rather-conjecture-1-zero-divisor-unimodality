@@ -18,7 +18,7 @@ def RatherConjectureOne.graph (n : ℕ) : SimpleGraph (RatherConjectureOne.Verte
 noncomputable def RatherConjectureOne.coefficient {V : Type*} [Fintype V]
     (G : SimpleGraph V) (k : ℕ) : ℕ :=
   ((Finset.univ : Finset V).powerset.filter
-    (fun S => G.IsIndepSet (S : Set V) ∧ S.card = k)).card
+    (fun (S : Finset V) => G.IsIndepSet (S : Set V) ∧ S.card = k)).card
 
 /-- For every modulus n ≥ 2 the independence coefficients have a weak mode. -/
 def wishpool_target_prop : Prop :=
