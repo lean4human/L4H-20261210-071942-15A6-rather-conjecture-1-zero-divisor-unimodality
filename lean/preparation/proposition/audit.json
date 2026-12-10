@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Moduli zero and one fall outside the ring convention. Modulus two satisfies the guard and gives the constant independence polynomial of the empty graph.",
+      "clause": "all-moduli",
+      "conclusion": "The positive assertion requires unimodality for each admissible modulus. The mode is quantified separately after the modulus has been fixed.",
+      "definitions": "The nontrivial residue ring of modulus n is ZMod n. The bound 2 ≤ n instantiates the nonzero modulus needed for the finite model.",
+      "dependencies": "The target uses the Mathlib natural-order and ZMod infrastructure. The local omega term establishes NeZero n from the stated lower bound.",
+      "hypotheses": "The only modulus restriction is 2 ≤ n. The paper uses a ring with 1 ≠ 0 on p. 2 and explicitly includes prime moduli on p. 4.",
+      "nonvacuity": "The domain includes n = 2 and n = 6. The latter has nonzero zero divisors and therefore exercises the coefficient assertion on a nonempty graph.",
+      "quantifiers": "The universal quantifier binds n before any graph, coefficient sequence or mode is chosen. The integers at least two are represented by the same natural numbers.",
+      "scope_and_credit": "This is Bilal Ahmad Rather’s Conjecture 1 on p. 18 of arXiv:2606.04789v1. The later three-prime declaration fixes a proper subfamily of these moduli.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For prime n the vertex subtype is empty, as reported on p. 4. Modulo four the class of two is admitted with itself as witness.",
+      "clause": "residue-vertices",
+      "conclusion": "The subtype selects precisely the vertex set on which the graph is built. Hence subsequent powerset enumeration ranges over the stated nonzero zero divisors.",
+      "definitions": "ZMod n models the residue classes in the manuscript. Vertex membership is exactly the conjunction of x ≠ 0 and the existence of a nonzero annihilator.",
+      "dependencies": "This correspondence uses residue-ring equality, multiplication and zero from Mathlib and the ordinary Lean subtype and existential constructors.",
+      "hypotheses": "The two nonzero conditions apply to the ring elements x and y individually. The witness may equal x when x is nonzero and squares to zero.",
+      "nonvacuity": "Modulo six the class of two has the nonzero witness three. This gives a concrete member of the vertex subtype under the outer bound.",
+      "quantifiers": "For each fixed n the subtype ranges over x in ZMod n and requires an existential witness y in that same ring for membership.",
+      "scope_and_credit": "The vertex condition follows the Anderson–Livingston convention described by Rather in §1, p. 2. Rather uses that convention for the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single vertex represented by two modulo four has zero square and has no self-edge. The prime case permits an empty edge relation.",
+      "clause": "zero-product-edges",
+      "conclusion": "The conjunction gives both directions of the adjacency equivalence. The graph is loopless because a vertex cannot satisfy the distinctness requirement with itself.",
+      "definitions": "RatherConjectureOne.graph is a SimpleGraph with adjacency equivalent to distinctness and zero product. Symmetry follows from commutative multiplication.",
+      "dependencies": "The graph relies on Mathlib SimpleGraph and commutativity of ZMod n. Its symmetry and looplessness are established directly in the target file.",
+      "hypotheses": "Both arguments must be vertices and unequal. The graph construction places the zero-product condition on their underlying residue classes.",
+      "nonvacuity": "Distinct vertices represented by two and three modulo six are adjacent since their product is zero in ZMod 6.",
+      "quantifiers": "The adjacency rule is interpreted for every pair of vertices in the fixed graph. The two subtype projections read their values in the same residue ring.",
+      "scope_and_credit": "The adjacency convention is the one attributed to Anderson and Livingston on p. 2 and used in Rather’s residue-ring graph calculations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes exactly one to a0 even for an empty graph. Every singleton is independent in a simple graph, giving a1 equal to the vertex count.",
+      "clause": "independent-coefficients",
+      "conclusion": "The cardinality of the filtered powerset equals the paper’s sk(G) on p. 3. It counts all independent sets of the given size.",
+      "definitions": "The coefficient counts the finite subsets with independence in G and cardinality exactly k. Using a powerset counts each subset once.",
+      "dependencies": "Mathlib Fintype, Finset.powerset, Finset.card and SimpleGraph.IsIndepSet supply the finite enumeration and predicate.",
+      "hypotheses": "Finiteness follows from ZMod n with nonzero modulus and passes to its vertex subtype. The independence predicate uses the frozen graph’s adjacency.",
+      "nonvacuity": "At every admissible modulus the empty set belongs to the powerset and passes the filter for k = 0. There is an actual counted set in that degree.",
+      "quantifiers": "For each natural index k, the powerset ranges over all subsets of the finite vertex type. The filter tests each subset at that fixed k.",
+      "scope_and_credit": "The count is the ordinary independence coefficient defined on p. 3 of Rather’s paper. The target formalizes that coefficient definition for the residue-ring graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n is prime, d is zero and the sum has the sole term a0 = 1. The upper index is included in the interval for all moduli.",
+      "clause": "polynomial-support",
+      "conclusion": "The coefficient representation supplies precisely the data used by unimodality. Coefficients beyond d are zero by the maximum and the coefficient at d is positive.",
+      "definitions": "Mathlib’s indepNum represents the largest size of an independent set in the finite graph. The polynomial is represented by its resulting coefficient function on that interval.",
+      "dependencies": "The formalization relies on Mathlib independence number and the counted coefficients. No evaluation of the polynomial at particular values of x enters the claim.",
+      "hypotheses": "The graph has finitely many vertex subsets and the empty set is independent. The largest size d is thus attained even when the graph is empty.",
+      "nonvacuity": "There is at least one coefficient and at least one independent set of size d, since an independent set achieving the finite maximum exists.",
+      "quantifiers": "The upper index d is determined by the current graph for each n and the displayed sum runs over the natural indices from zero through d.",
+      "scope_and_credit": "The upper bound α(G) and the generating function are given in §2, p. 3. The manuscript’s d and a_k denote those same quantities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints m = 0 and m = d are allowed. In particular the prime-modulus polynomial 1 on p. 4 has d = m = 0 and both intervals contain only index zero.",
+      "clause": "weak-unimodality",
+      "conclusion": "The consecutive inequalities in the displayed chain imply the pairwise comparisons by transitivity. Specializing the pairwise comparisons to consecutive indices recovers the chain.",
+      "definitions": "On natural indices Set.Iic m gives [0,m] and Set.Icc m d gives [m,d]. The two Mathlib predicates express weak increase and weak decrease respectively.",
+      "dependencies": "The final assertion uses Mathlib MonotoneOn, AntitoneOn and ordered intervals on naturals together with the preceding graph definitions.",
+      "hypotheses": "The mode only needs to be in the degree interval. Equality of adjacent coefficients is allowed, including a plateau containing the chosen mode.",
+      "nonvacuity": "The coefficient domain always contains zero and extends through d. Witnessing m within that domain is required for each modulus and imposes genuine comparisons when d is positive.",
+      "quantifiers": "For every fixed admissible modulus there is a natural m, which gives the lower bound zero automatically. The explicit m ≤ d gives the other endpoint bound.",
+      "scope_and_credit": "The weak inequality chain on p. 1 and Conjecture 1 on p. 18 determine the conclusion. The explicit endpoint zero and the prime example support the allowed zero mode.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "478ba06c7984e0aaa6ca4bc647dbd0246cda206467879d5ad5ca8b2e3046b377",
+  "repository": "lean4human/L4H-20261210-071942-15A6-rather-conjecture-1-zero-divisor-unimodality",
+  "reviewer_operation": "site-review-1alW7LWVh3sbIUHfEqCEot2fbtHlA1NFdMUW3WqasPo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit checks Conjecture 1 on p. 18 with Rather’s definitions on pp. 1–3 and the prime case on p. 4. The six frozen pairs cover the universal modulus range, residue-ring vertex definition, adjacency, independent-set coefficient counts, degree and weak unimodality including the mode endpoints. Both decoded language versions impose the same conditions. The later question on p. 18 and the three-prime Problem 1 on p. 24 carry distinct scopes and the fixed upstream theorem answers Problem 1.",
+  "source_digest": "2e8d9cd6d95c2785aa1deb0b20c32c200f2b1c0d1512d8e8078367acd59c945e",
+  "target_id": "proposition"
+}
