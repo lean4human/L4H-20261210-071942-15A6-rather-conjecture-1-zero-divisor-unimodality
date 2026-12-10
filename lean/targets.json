@@ -31,11 +31,11 @@
         "locator": "Conjecture 1, printed and PDF p. 18, immediately before §4.",
         "path": "README.md",
         "prior_credit": "Bilal Ahmad Rather posed Conjecture 1 and established unimodality for $n\\in\\{p,p^2,p^3,pq,p^2q\\}$ with primes $p<q$ in the cases involving $q$. The cited TrureTuring theorem proved unimodality and log-concavity for $n=pqr$ with primes $p<q<r$, the family in Rather's Problem 1.",
-        "revision": "3b726cd415e1d7bc30d4f0312d36e7f2711f5dd6",
-        "sha256": "2e8d9cd6d95c2785aa1deb0b20c32c200f2b1c0d1512d8e8078367acd59c945e"
+        "revision": "dbeb165b3f76ed2d1b095b682ba78c00dc31d6f9",
+        "sha256": "c64ed4f3fbb234382b18ae938c7608b5b6f3bb4273db41bc8c9c53c66f0c55e1"
       },
       "state": "preparing",
-      "target_digest": "9c896be2f587c0c1d9d735ec2516e2f5ee78a64ff8bff264abe16255d1886131"
+      "target_digest": "6b7ce1669ac627428b2e8550751467766efe7e51e3cb231f4af413e3f550e2be"
     }
   }
 }
