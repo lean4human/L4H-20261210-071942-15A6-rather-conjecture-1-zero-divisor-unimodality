@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071942-15A6-rather-conjecture-1-zero-divisor-unimodality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every integer $n\\ge 2$ the independence polynomial $I(G_n,x)$ is unimodal. That is, there exists an integer $m$ with $0\\le m\\le d$ such that\n\n$$a_0\\le\\cdots\\le a_m\\ge\\cdots\\ge a_d.$$",
+          "title": "Rather's Conjecture 1 on unimodality of zero-divisor graph independence polynomials over residue rings",
+          "value": "The conjecture asks whether unimodality holds uniformly for zero-divisor graph independence polynomials over residue rings, with arbitrary prime factors and multiplicities in the modulus."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $n\\ge 2$，独立多项式 $I(G_n,x)$ 都是单峰的。即存在整数 $m$ 满足 $0\\le m\\le d$，使得\n\n$$a_0\\le\\cdots\\le a_m\\ge\\cdots\\ge a_d.$$",
+          "title": "Rather 关于剩余类环零因子图独立多项式单峰性的猜想 1",
+          "value": "这个猜想问剩余类环的零因子图独立多项式是否普遍具有单峰性，模数的素因子及其重数任意。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bilal Ahmad Rather"
+        ],
+        "locator": "Conjecture 1, printed and PDF p. 18, immediately before §4.",
+        "path": "README.md",
+        "prior_credit": "Bilal Ahmad Rather posed Conjecture 1 and established unimodality for $n\\in\\{p,p^2,p^3,pq,p^2q\\}$ with primes $p<q$ in the cases involving $q$. The cited TrureTuring theorem proved unimodality and log-concavity for $n=pqr$ with primes $p<q<r$, the family in Rather's Problem 1.",
+        "revision": "3b726cd415e1d7bc30d4f0312d36e7f2711f5dd6",
+        "sha256": "2e8d9cd6d95c2785aa1deb0b20c32c200f2b1c0d1512d8e8078367acd59c945e"
+      },
+      "state": "preparing",
+      "target_digest": "9c896be2f587c0c1d9d735ec2516e2f5ee78a64ff8bff264abe16255d1886131"
+    }
+  }
 }
