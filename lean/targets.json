@@ -24,6 +24,30 @@
           "value": "这个猜想问剩余类环的零因子图独立多项式是否普遍具有单峰性，模数的素因子及其重数任意。"
         }
       },
+      "review": {
+        "boundary_cases": "For prime n the graph is empty and the coefficient sequence is (1), with degree and mode both zero. The inequalities permit repeated values, and the closed intervals permit either endpoint as mode.",
+        "correspondence": {
+          "conclusion": "Within each modulus there is a mode in the closed interval of coefficient indices. The coefficients are weakly increasing through the mode and weakly decreasing from it through the degree.",
+          "correspondence": "The frozen manuscript excerpts match residue rings, vertices, adjacency, counts, degree and the mode of wishpool_target_prop. The finite adjacent comparisons and the pairwise ordered-interval comparisons are equivalent by transitivity and specialization.",
+          "definitions": "The graph uses nonzero residue classes with a nonzero annihilator and edges between distinct vertices of product zero. The kth coefficient counts independent vertex subsets of size k and the degree is the independence number.",
+          "hypotheses": "The outer domain is all moduli at least two under the paper’s nontrivial ring convention. Each corresponding vertex type is finite, including the empty vertex type for prime modulus.",
+          "reviewer": "site-review-1alW7LWVh3sbIUHfEqCEot2fbtHlA1NFdMUW3WqasPo",
+          "scope": "This audit covers Rather’s arbitrary-modulus Conjecture 1. The question for any zero-divisor graph on p. 18 and the three-prime unimodality and log-concavity question on p. 24 have their own coordinates.",
+          "source_statement": "Conjecture 1 on p. 18 states that the independence polynomial of the zero-divisor graph of the ring of integers modulo n is unimodal. The frozen manuscript spells out the definition of that coefficient property."
+        },
+        "dependencies": "The file imports Mathlib and uses residue rings, finite subsets, simple graphs, independence number and order predicates. This source correspondence is checked on the frozen text. Lean elaboration belongs to the server and repository workflow.",
+        "domains": "Modulus, independent-set sizes, degree, mode and integer coefficient counts are represented with natural numbers. The residue classes and graph vertices belong to ZMod n and its specified subtype.",
+        "evidence": {
+          "audit_sha256": "e85c99888914a7fedd28a910ddf041a43e3b1069dbb27dff22efef6a22e292fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "478ba06c7984e0aaa6ca4bc647dbd0246cda206467879d5ad5ca8b2e3046b377"
+        },
+        "nonvacuity": "Admissible moduli include both two and six. At six the classes two and three give a graph edge. The empty independent subset is counted once for every modulus.",
+        "preparer": "site-publication-3b726cd415e1d7bc30d4f0312d36e7f2711f5dd6",
+        "reviewer": "site-review-1alW7LWVh3sbIUHfEqCEot2fbtHlA1NFdMUW3WqasPo",
+        "source_sha256": "2e8d9cd6d95c2785aa1deb0b20c32c200f2b1c0d1512d8e8078367acd59c945e",
+        "target_digest": "9c896be2f587c0c1d9d735ec2516e2f5ee78a64ff8bff264abe16255d1886131"
+      },
       "source": {
         "authors": [
           "Bilal Ahmad Rather"
@@ -34,7 +58,7 @@
         "revision": "3b726cd415e1d7bc30d4f0312d36e7f2711f5dd6",
         "sha256": "2e8d9cd6d95c2785aa1deb0b20c32c200f2b1c0d1512d8e8078367acd59c945e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9c896be2f587c0c1d9d735ec2516e2f5ee78a64ff8bff264abe16255d1886131"
     }
   }
