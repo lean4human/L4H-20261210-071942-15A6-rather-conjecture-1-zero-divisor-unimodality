@@ -24,6 +24,30 @@
           "value": "这个猜想问剩余类环的零因子图独立多项式是否普遍具有单峰性，模数的素因子及其重数任意。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph for prime moduli has the constant polynomial one and mode zero. The interval definitions include the endpoints and allow ties and a mode at either endpoint.",
+        "correspondence": {
+          "conclusion": "For each modulus there is a natural mode at most the independence number. Weak monotonicity from zero through the mode and weak antitonicity from the mode through the degree express precisely the weak coefficient chain in Section 1.",
+          "correspondence": "The sole candidate change adds the explicit Finset V binder type for the same powerset filter. The adjacency and coefficient definitions, independence number and proposition have the scope of Rather’s numbered conjecture.",
+          "definitions": "Section 1 uses the Anderson–Livingston convention of nonzero zero divisors and multiplication-zero edges. Section 2 counts every independent set by its size, up to the independence number. The target encodes those counts directly.",
+          "hypotheses": "The modulus is any integer at least two, as required by the nontrivial commutative ring convention in Section 1. This domain is represented by a natural number with the same lower bound. No factorization hypothesis is imposed.",
+          "reviewer": "site-review-yyNMt5KH6Ip98pjcAdjHOD92pOpzKe6_IPA5yXStyQk",
+          "scope": "The scope is the full arbitrary-modulus conjecture on page 18. The separately printed question about any zero-divisor graph and the three-distinct-prime Problem 1 on page 24 have their own statements and registrations.",
+          "source_statement": "Bilal Ahmad Rather states Conjecture 1 on printed and PDF page 18 of arXiv:2606.04789v1. It asserts that the independence polynomial of the zero-divisor graph of the residue ring Z_n is unimodal."
+        },
+        "dependencies": "The Lean file imports Mathlib and introduces a local NeZero instance from the modulus bound for the finite residue ring. It encodes the claim as a proposition without invoking any upstream proof or extra mathematical assumption.",
+        "domains": "The index and counts are natural numbers. Ring elements belong to ZMod n, graph vertices form the specified subtype, and the finite universe enumerates all of its vertices.",
+        "evidence": {
+          "audit_sha256": "86b188b798bc9f2fb6f75398747c59f4861a6c483575c6e0eb66f549c17f1cd5",
+          "owner_pull_request": 2,
+          "proposal_sha256": "5b3a8ec05c819017c51baeb774c8c2aa60c80cb1987a34ca4ea77dac7ab9de60"
+        },
+        "nonvacuity": "The modulus two satisfies the bound and contributes the empty-set term. The modulus four has a nonzero zero divisor, so the claim also includes graphs with vertices.",
+        "preparer": "site-publication-dbeb165b3f76ed2d1b095b682ba78c00dc31d6f9",
+        "reviewer": "site-review-yyNMt5KH6Ip98pjcAdjHOD92pOpzKe6_IPA5yXStyQk",
+        "source_sha256": "c64ed4f3fbb234382b18ae938c7608b5b6f3bb4273db41bc8c9c53c66f0c55e1",
+        "target_digest": "6b7ce1669ac627428b2e8550751467766efe7e51e3cb231f4af413e3f550e2be"
+      },
       "source": {
         "authors": [
           "Bilal Ahmad Rather"
@@ -34,7 +58,7 @@
         "revision": "dbeb165b3f76ed2d1b095b682ba78c00dc31d6f9",
         "sha256": "c64ed4f3fbb234382b18ae938c7608b5b6f3bb4273db41bc8c9c53c66f0c55e1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6b7ce1669ac627428b2e8550751467766efe7e51e3cb231f4af413e3f550e2be"
     }
   }
