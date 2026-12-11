@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every integer $n\\ge 2$ the independence polynomial $I(G_n,x)$ is unimodal.",
+      "id": "all-moduli",
+      "lean_fragment": "∀ (n : ℕ) (hn : 2 ≤ n),\n    letI : NeZero n := ⟨by omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $n\\ge 2$, write $R_n=\\mathbb{Z}/n\\mathbb{Z}$ and let $G_n=\\Gamma(R_n)$ be its zero-divisor graph. Its vertices are the nonzero $u\\in R_n$ for which there exists a nonzero $v\\in R_n$ with $uv=0$.",
+      "id": "nonzero-zero-divisor-vertices",
+      "lean_fragment": "abbrev RatherConjectureOne.Vertex (n : ℕ) :=\n  {x : ZMod n // x ≠ 0 ∧ ∃ y : ZMod n, y ≠ 0 ∧ x * y = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two distinct vertices are adjacent exactly when their product in $R_n$ is zero.",
+      "id": "product-zero-adjacency",
+      "lean_fragment": "def RatherConjectureOne.graph (n : ℕ) : SimpleGraph (RatherConjectureOne.Vertex n) where\n  Adj u v := u ≠ v ∧ u.1 * v.1 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a_k$ be the number of independent subsets of $G_n$ of size $k$, and let $d$ be the maximum size of an independent set. The independence polynomial is $I(G_n,x)=\\sum_{k=0}^{d}a_k x^k$.",
+      "id": "independent-set-counts-and-degree",
+      "lean_fragment": "noncomputable def RatherConjectureOne.coefficient {V : Type*} [Fintype V]\n    (G : SimpleGraph V) (k : ℕ) : ℕ :=\n  ((Finset.univ : Finset V).powerset.filter\n    (fun (S : Finset V) => G.IsIndepSet (S : Set V) ∧ S.card = k)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a_0\\le\\cdots\\le a_m\\ge\\cdots\\ge a_d.$$",
+      "id": "weak-unimodality",
+      "lean_fragment": "let d := G.indepNum\n    ∃ m : ℕ, m ≤ d ∧ MonotoneOn a (Set.Iic m) ∧ AntitoneOn a (Set.Icc m d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dbeb165b3f76ed2d1b095b682ba78c00dc31d6f9",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target directly counts independent sets in the actual residue-ring graph and asks for a single weak mode for each modulus.",
+      "credit": "Bilal Ahmad Rather posed the conjecture and proved special modulus cases. Trureturing’s pinned declaration answers Rather’s separate Problem 1 for products of three distinct primes.",
+      "motivation": "The paper establishes unimodality for several families of moduli. Conjecture 1 asks whether the same coefficient behavior persists for every modulus at least two.",
+      "statement": "Prove that for every integer $n\\ge 2$ the independence polynomial $I(G_n,x)$ is unimodal. That is, there exists an integer $m$ with $0\\le m\\le d$ such that\n\n$$a_0\\le\\cdots\\le a_m\\ge\\cdots\\ge a_d.$$",
+      "title": "Rather's Conjecture 1 on unimodality of zero-divisor graph independence polynomials over residue rings"
+    },
+    "zh": {
+      "contribution": "冻结命题在实际剩余类环的零因子图上按大小计数全部独立集，并对每个模数要求存在一个弱单峰的峰位。",
+      "credit": "Bilal Ahmad Rather 提出猜想并给出若干特例。固定版本的 Trureturing 声明回答了 Rather 独立提出的问题 1，范围为三个不同素数的乘积。",
+      "motivation": "论文对若干模数族确立了单峰性。猜想 1 问该性质是否对每个至少为二的整数模数成立。",
+      "statement": "证明对每个整数 $n\\ge 2$，独立多项式 $I(G_n,x)$ 都是单峰的。即存在整数 $m$ 满足 $0\\le m\\le d$，使得\n\n$$a_0\\le\\cdots\\le a_m\\ge\\cdots\\ge a_d.$$",
+      "title": "Rather 关于剩余类环零因子图独立多项式单峰性的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071942-15A6-rather-conjecture-1-zero-divisor-unimodality",
+  "review_scope": {
+    "boundary_cases": "The empty graph for prime moduli has the constant polynomial one and mode zero. The interval definitions include the endpoints and allow ties and a mode at either endpoint.",
+    "correspondence": {
+      "conclusion": "For each modulus there is a natural mode at most the independence number. Weak monotonicity from zero through the mode and weak antitonicity from the mode through the degree express precisely the weak coefficient chain in Section 1.",
+      "correspondence": "The sole candidate change adds the explicit Finset V binder type for the same powerset filter. The adjacency and coefficient definitions, independence number and proposition have the scope of Rather’s numbered conjecture.",
+      "definitions": "Section 1 uses the Anderson–Livingston convention of nonzero zero divisors and multiplication-zero edges. Section 2 counts every independent set by its size, up to the independence number. The target encodes those counts directly.",
+      "hypotheses": "The modulus is any integer at least two, as required by the nontrivial commutative ring convention in Section 1. This domain is represented by a natural number with the same lower bound. No factorization hypothesis is imposed.",
+      "reviewer": "site-review-yyNMt5KH6Ip98pjcAdjHOD92pOpzKe6_IPA5yXStyQk",
+      "scope": "The scope is the full arbitrary-modulus conjecture on page 18. The separately printed question about any zero-divisor graph and the three-distinct-prime Problem 1 on page 24 have their own statements and registrations.",
+      "source_statement": "Bilal Ahmad Rather states Conjecture 1 on printed and PDF page 18 of arXiv:2606.04789v1. It asserts that the independence polynomial of the zero-divisor graph of the residue ring Z_n is unimodal."
+    },
+    "dependencies": "The Lean file imports Mathlib and introduces a local NeZero instance from the modulus bound for the finite residue ring. It encodes the claim as a proposition without invoking any upstream proof or extra mathematical assumption.",
+    "domains": "The index and counts are natural numbers. Ring elements belong to ZMod n, graph vertices form the specified subtype, and the finite universe enumerates all of its vertices.",
+    "nonvacuity": "The modulus two satisfies the bound and contributes the empty-set term. The modulus four has a nonzero zero divisor, so the claim also includes graphs with vertices.",
+    "preparer": "site-publication-dbeb165b3f76ed2d1b095b682ba78c00dc31d6f9",
+    "reviewer": "site-review-yyNMt5KH6Ip98pjcAdjHOD92pOpzKe6_IPA5yXStyQk",
+    "source_sha256": "c64ed4f3fbb234382b18ae938c7608b5b6f3bb4273db41bc8c9c53c66f0c55e1",
+    "target_digest": "6b7ce1669ac627428b2e8550751467766efe7e51e3cb231f4af413e3f550e2be"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bilal Ahmad Rather"
+    ],
+    "locator": "Conjecture 1, printed and PDF p. 18, immediately before §4.",
+    "path": "README.md",
+    "prior_credit": "Bilal Ahmad Rather posed Conjecture 1 and established unimodality for $n\\in\\{p,p^2,p^3,pq,p^2q\\}$ with primes $p<q$ in the cases involving $q$. The cited TrureTuring theorem proved unimodality and log-concavity for $n=pqr$ with primes $p<q<r$, the family in Rather's Problem 1.",
+    "revision": "dbeb165b3f76ed2d1b095b682ba78c00dc31d6f9",
+    "sha256": "c64ed4f3fbb234382b18ae938c7608b5b6f3bb4273db41bc8c9c53c66f0c55e1"
+  },
+  "source_digest": "c64ed4f3fbb234382b18ae938c7608b5b6f3bb4273db41bc8c9c53c66f0c55e1",
+  "sources": {
+    "README.md": {
+      "sha256": "c64ed4f3fbb234382b18ae938c7608b5b6f3bb4273db41bc8c9c53c66f0c55e1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Classical\n\n/-- The nonzero zero divisors of the residue ring modulo n. -/\nabbrev RatherConjectureOne.Vertex (n : ℕ) :=\n  {x : ZMod n // x ≠ 0 ∧ ∃ y : ZMod n, y ≠ 0 ∧ x * y = 0}\n\n/-- Distinct vertices are adjacent when their product is zero in the residue ring. -/\ndef RatherConjectureOne.graph (n : ℕ) : SimpleGraph (RatherConjectureOne.Vertex n) where\n  Adj u v := u ≠ v ∧ u.1 * v.1 = 0\n  symm := ⟨by\n    rintro u v ⟨hne, hmul⟩\n    exact ⟨hne.symm, by simpa [mul_comm] using hmul⟩⟩\n  loopless := ⟨by intro u h; exact h.1 rfl⟩\n\n/-- The coefficient at index k counts all independent subsets of size k. -/\nnoncomputable def RatherConjectureOne.coefficient {V : Type*} [Fintype V]\n    (G : SimpleGraph V) (k : ℕ) : ℕ :=\n  ((Finset.univ : Finset V).powerset.filter\n    (fun (S : Finset V) => G.IsIndepSet (S : Set V) ∧ S.card = k)).card\n\n/-- For every modulus n ≥ 2 the independence coefficients have a weak mode. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 2 ≤ n),\n    letI : NeZero n := ⟨by omega⟩\n    let G := RatherConjectureOne.graph n\n    let a := RatherConjectureOne.coefficient G\n    let d := G.indepNum\n    ∃ m : ℕ, m ≤ d ∧ MonotoneOn a (Set.Iic m) ∧ AntitoneOn a (Set.Icc m d)\n",
+    "state": "preparing",
+    "target_digest": "6b7ce1669ac627428b2e8550751467766efe7e51e3cb231f4af413e3f550e2be"
+  },
+  "target_id": "proposition"
+}
